@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROASTÉ, кавʼярня в Одесі</title>
+<meta name="description" content="Концепт сайту кавʼярні ROASTÉ: меню, замовлення до столика, кава в зернах із доставкою.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="site">
+<div id="start" style="min-height: 800px; display: flex; flex-direction: column; font-family: Manrope, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.5; color: #FFF9F0; background: #1C100A">
+
+<header style="background: #F6EFE5; color: #2B1D16">
+<div class="bar" style="max-width: 1240px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 36px">
+<div class="brand" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 36px; flex: 1 1 auto">
+<a href="#start" style="display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 25px; line-height: 1; letter-spacing: 0">
+<svg width="25" height="25" viewBox="0 0 88 88" aria-hidden="true"><rect width="88" height="88" rx="24" fill="#1C100A"></rect><g transform="translate(11.500 12.500)"><rect x="11" y="8" width="10" height="48" rx="5" fill="#FFF9F0"></rect><path d="M32 36l15 15" stroke="#FFF9F0" stroke-width="10" stroke-linecap="round"></path><g transform="rotate(-10 34 22)"><ellipse cx="34" cy="22" rx="20" ry="15" fill="#E9B872" stroke="#1C100A" stroke-width="3"></ellipse><path d="M14 22c12-8.500 27 8.500 40 0" fill="none" stroke="#1C100A" stroke-width="4.400"></path></g></g></svg>
+ROASTÉ</a>
+<nav class="nav" aria-label="Розділи" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 16px; font-weight: 600">
+<a class="b tab" href="#menu" style="padding: 9px 18px 11px; border: 1.5px solid #8A7363; border-radius: 999px; text-decoration: none; white-space: nowrap">Меню</a>
+<a class="b tab" href="#about" style="padding: 9px 18px 11px; border: 1.5px solid #8A7363; border-radius: 999px; text-decoration: none; white-space: nowrap">Про нас</a>
+<a class="b tab" href="#delivery" style="padding: 9px 18px 11px; border: 1.5px solid #8A7363; border-radius: 999px; text-decoration: none; white-space: nowrap">Доставка</a>
+<a class="b tab" href="#contacts" style="padding: 9px 18px 11px; border: 1.5px solid #8A7363; border-radius: 999px; text-decoration: none; white-space: nowrap">Контакти</a>
+</nav>
+</div>
+<div style="display: flex; align-items: center; gap: 30px">
+<div class="phone" style="font-size: 15px; font-weight: 500; color: #6B5243; white-space: nowrap">щодня 7:00–20:00</div>
+<button class="b cta" type="button" onClick="{{ openTable }}" style="background: #A32A1C; border: 0; padding: 12px 26px 14px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 16px; white-space: nowrap; cursor: pointer">Замовити до столика</button>
+</div>
+</div>
+</header>
+
+<section class="hero" style="position: relative; flex: 0 0 auto; min-height: 722px; display: flex; flex-wrap: wrap; overflow: clip">
+<img src="hero-bg.jpg" alt="" style="position: absolute; left: -5%; top: -10%; width: 110%; height: 120%; object-fit: cover; object-position: 50% 45%; filter: blur(44px) brightness(.36)">
+<div class="photo" style="position: absolute; right: 0; top: 0; width: min(52%, 780px); height: 100%; overflow: hidden; container-type: size; -webkit-mask-image: linear-gradient(90deg, transparent, #000 27%); mask-image: linear-gradient(90deg, transparent, #000 27%)"><div style="position: absolute; left: 50%; top: calc((100cqh - max(100cqh, 177.78cqw)) * .72); width: calc(max(100cqw, 56.25cqh) + 2px); aspect-ratio: 9 / 16; translate: -50% 0">
+<img src="hero.jpg" alt="Еспресо ллється з кавомашини в чашку, над нею здіймається пара" style="display: block; width: 100%; height: 100%">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="steam-still.webp"><img src="steam.webp" alt="" style="position: absolute; left: 29.17%; top: 25%; width: 58.33%; height: 32.81%"></picture>
+<svg viewBox="0 0 720 1280" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<defs>
+<linearGradient id="cof" x1="0" y1="556" x2="0" y2="736" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#240802"></stop><stop offset=".16" stop-color="#6a1f06"></stop><stop offset=".5" stop-color="#a8430b"></stop><stop offset=".8" stop-color="#cf6c12"></stop><stop offset="1" stop-color="#e39530"></stop></linearGradient>
+<linearGradient id="vol" x1="441" y1="0" x2="455" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffc061" stop-opacity=".45"></stop><stop offset=".35" stop-color="#ffc061" stop-opacity="0"></stop><stop offset="1" stop-color="#3a0d04" stop-opacity=".45"></stop></linearGradient>
+<clipPath id="jetshape"><path d="M441.500 551C443 562 443 580 442.300 600C441.400 640 441 690 441.600 737L451.400 737C451.600 690 452.800 640 453.800 605C454.500 580 456.500 565 460.500 551Z"></path></clipPath>
+<g id="streaks"><ellipse cx="445" cy="384" rx="1.300" ry="24" fill="#f79a35" opacity=".75"></ellipse><ellipse cx="450.500" cy="414" rx="2.200" ry="20" fill="#5c1a06" opacity=".6"></ellipse><ellipse cx="444.500" cy="446" rx="1.400" ry="18" fill="#ffb653" opacity=".7"></ellipse><ellipse cx="449" cy="478" rx="1.800" ry="24" fill="#f08a26" opacity=".6"></ellipse><ellipse cx="446" cy="512" rx="2" ry="15" fill="#5c1a06" opacity=".5"></ellipse><ellipse cx="447" cy="540" rx="1.500" ry="20" fill="#ffc163" opacity=".65"></ellipse></g>
+</defs>
+<g fill="none" stroke="#ffe3a8" stroke-width="2.500"><ellipse class="ring" cx="446" cy="735" rx="74" ry="9"></ellipse><ellipse class="ring" cx="446" cy="735" rx="74" ry="9" style="animation-delay: -.8s"></ellipse><ellipse class="ring" cx="446" cy="735" rx="74" ry="9" style="animation-delay: -1.6s"></ellipse></g>
+<ellipse cx="446.500" cy="735" rx="9" ry="2.600" fill="#ffd589" opacity=".9"></ellipse>
+<g class="jet"><g class="wob"><g clip-path="url(#jetshape)"><rect x="436" y="550" width="28" height="190" fill="url(#cof)"></rect><g class="flow"><use href="#streaks"></use><use href="#streaks" y="190"></use></g><rect x="436" y="550" width="28" height="190" fill="url(#vol)"></rect></g></g></g>
+<g fill="#d9822a"><circle class="drop" cx="443" cy="733" r="1.700" style="--dx: -9px"></circle><circle class="drop" cx="450" cy="733" r="1.400" style="--dx: 8px; animation-delay: -.45s"></circle><circle class="drop" cx="447" cy="733" r="1.200" style="--dx: 13px; animation-delay: -.9s"></circle></g>
+</svg>
+</div></div>
+<div class="shade" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,10,6,.86), rgba(20,10,6,.4) 46%, rgba(28,16,10,0) 68%)"></div>
+<div class="text" style="position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 56px 32px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 48px">
+<div class="words">
+<p class="eye" style="margin: 0 0 16px; font-weight: 600; font-size: 13px; letter-spacing: .1em; color: #E9B872">СПЕШЕЛТІ КАВА · ОДЕСА</p>
+<h1 style="margin: 0; max-width: 720px; font-weight: 800; font-size: clamp(32px, 4.5vw, 57px); line-height: 1.12; letter-spacing: -.025em; text-transform: uppercase; text-wrap: balance"><span class="l">Кава, заради </span><span class="l">якої ранок </span><span class="l">стає бажаним.</span></h1>
+<p class="sub" ref="{{ sub }}" style="margin: 26px 0 0; max-width: 440px; font-size: 20px; line-height: 1.45"><span>Той самий смак, заради якого </span><span>хочеться прокидатися.</span></p>
+<div class="acts" style="margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="b ghost" href="#menu" style="border: 1.5px solid #FFF9F0; padding: 14px 30px 16px; border-radius: 999px; font-weight: 700; text-decoration: none">Подивитись меню</a>
+<a class="b ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9E%D0%B4%D0%B5%D1%81%D0%B0" style="border: 1.5px solid #FFF9F0; padding: 14px 30px 16px; border-radius: 999px; font-weight: 700; text-decoration: none">Прокласти маршрут</a>
+</div>
+</div>
+</div>
+<div class="times" style="position: absolute; right: 24px; bottom: 24px; width: 384px; padding: 12px 14px 14px; background: rgba(35,20,12,.86); border: 1px solid rgba(255,249,240,.3); border-radius: 24px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px"><span style="font-weight: 700; font-size: 16px; padding-left: 4px">{{ status }}</span><span style="background: #E9B872; color: #2B1D16; font-weight: 700; font-size: 14px; padding: 2px 12px 4px; border-radius: 999px">{{ until }}</span></div>
+<div style="margin-top: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 14px; line-height: 1.4; text-align: center">
+<div style="padding: 7px 4px 9px; border: 1.5px solid rgba(255,249,240,.55); border-radius: 14px">Пн–Пт<br><strong style="font-weight: 700">7:00–20:00</strong></div>
+<div style="padding: 7px 4px 9px; border: 1.5px solid rgba(255,249,240,.55); border-radius: 14px">Сб–Нд<br><strong style="font-weight: 700">7:00–20:00</strong></div>
+<div style="padding: 7px 4px 9px; border: 1.5px solid rgba(255,249,240,.55); border-radius: 14px">Зерна<br><strong style="font-weight: 700">по Україні</strong></div>
+</div>
+</div>
+</section>
+<section id="about" class="about" ref="{{ about }}" style="background: #F6EFE5; color: #2B1D16; padding: 104px 32px 112px; overflow: clip">
+<div class="cols" style="max-width: 1176px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 72px; align-items: center">
+<div>
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -.025em; text-transform: uppercase; text-wrap: balance">Маленька кав’ярня з великим ростером</h2>
+<p style="margin: 24px 0 0; max-width: 520px; font-size: 18px; line-height: 1.6">ROASTÉ — це історія, що почалася з одного мішка кавових зерен і великого бажання створювати каву, заради якої хочеться прокидатися раніше.</p>
+<p style="margin: 16px 0 0; max-width: 520px; font-size: 18px; line-height: 1.6">Ми обсмажуємо каву невеликими партіями, ретельно відбираємо зерна та дбаємо про кожну деталь, щоб у вашій чашці завжди був особливий смак.</p>
+</div>
+<div class="pics" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; height: 620px">
+<div data-move="-34" style="display: flex; flex-direction: column; gap: 16px; min-width: 0; height: 100%">
+<div style="position: relative; flex: 62 1 0; min-height: 0; overflow: hidden; border-radius: 28px"><img src="hall.jpg" alt="Зал кавʼярні: деревʼяні столики, лампи й великі вікна" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img class="swap" src="barista.jpg" alt="" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation-delay: 0s"></div>
+<div style="position: relative; flex: 38 1 0; min-height: 0; overflow: hidden; border-radius: 28px"><img src="ground-coffee.jpg" alt="Мелена кава сиплеться в холдер" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img class="swap" src="portafilter.jpg" alt="" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation-delay: -8.6s"></div>
+</div>
+<div data-move="34" style="display: flex; flex-direction: column; gap: 16px; min-width: 0; height: 100%">
+<div style="position: relative; flex: 38 1 0; min-height: 0; overflow: hidden; border-radius: 28px"><img src="portafilter.jpg" alt="Холдер кавомашини зблизька" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img class="swap" src="ground-coffee.jpg" alt="" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation-delay: -9s"></div>
+<div style="position: relative; flex: 62 1 0; min-height: 0; overflow: hidden; border-radius: 28px"><img src="barista.jpg" alt="Бариста темперує мелену каву в холдері" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img class="swap" src="hall.jpg" alt="" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation-delay: -11.6s"></div>
+</div>
+</div>
+</div>
+<div class="whys" style="max-width: 1176px; margin: 84px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div class="why" style="border: 1.5px solid #C9B49B; border-radius: 28px; padding: 12px 12px 24px">
+<img src="beans.jpg" alt="Кавові зерна й мелена кава на камені" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px">
+<div style="padding: 0 10px"><h3 style="margin: 18px 0 0; font-size: 21px; line-height: 1.25; font-weight: 800">Власне обсмажування</h3>
+<p style="margin: 8px 0 0; font-size: 16px; color: #5E4739">Обсмажуємо каву самостійно, невеликими партіями, щоб зберегти її свіжість, аромат і характер.</p></div>
+</div>
+<div class="why" style="border: 1.5px solid #C9B49B; border-radius: 28px; padding: 12px 12px 24px">
+<img src="tiramisu-spoon.jpg" alt="Шматочок тирамісу на ложці" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px">
+<div style="padding: 0 10px"><h3 style="margin: 18px 0 0; font-size: 21px; line-height: 1.25; font-weight: 800">Свіжі десерти</h3>
+<p style="margin: 8px 0 0; font-size: 16px; color: #5E4739">Щоранку готуємо десерти, щоб до вашої улюбленої кави завжди було щось особливе.</p></div>
+</div>
+<div class="why" style="border: 1.5px solid #C9B49B; border-radius: 28px; padding: 12px 12px 24px">
+<img src="flat-white.jpg" alt="Флет-вайт із малюнком на пінці" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px">
+<div style="padding: 0 10px"><h3 style="margin: 18px 0 0; font-size: 21px; line-height: 1.25; font-weight: 800">Якість у кожній деталі</h3>
+<p style="margin: 8px 0 0; font-size: 16px; color: #5E4739">Від вибору зерна до останнього штриха в чашці — ми цінуємо якість у всьому.</p></div>
+</div>
+</div>
+</section>
+<section id="menu" ref="{{ menuRef }}" class="menu" style="background: #1C100A; color: #FFF9F0; padding: 100px 32px 108px">
+<div style="max-width: 1176px; margin: 0 auto">
+<sc-if value="{{ seated }}"><div style="margin: 0 0 28px; padding: 10px 10px 10px 22px; border: 1.5px solid #E9B872; border-radius: 999px; display: inline-flex; align-items: center; gap: 16px; font-weight: 700"><span>Ваш столик № {{ table }}</span><button class="b" type="button" onClick="{{ openTable }}" style="min-height: 44px; padding: 6px 18px 8px; border: 0; border-radius: 999px; background: #EBD9BC; color: #2B1D16; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Змінити</button></div></sc-if>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 40px">
+<h2 style="margin: 0; max-width: 620px; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -.025em; text-transform: uppercase; text-wrap: balance">З чого почнеться ваш ранок?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tabs }}" as="t"><button class="pill" type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height: 46px; padding: 8px 20px 10px; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; background: {{ t.bg }}; color: {{ t.ink }}">{{ t.label }}</button></sc-for>
+</div>
+</div>
+<div style="display: {{ coffee }}">
+<h3 style="margin: 44px 0 0; font-size: 26px; line-height: 1.2; font-weight: 800">Кава</h3>
+<div class="cards" style="margin-top: 22px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 44px 28px">
+<article data-on="{{ o.i0.on }}" onClick="{{ o.i0.pick }}" class="dish cup" style="grid-column: span 2">
+<div class="pic" style="border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1"><img src="espresso.jpg" alt="Еспресо в маленькій чорній чашці" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="row" style="margin-top: 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; line-height: 1.25; font-weight: 800">Еспресо</h3><span style="font-weight: 700; font-size: 18px; color: #E9B872; white-space: nowrap">60 ₴</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: #D8C8B6">Маленька чорна чашка й густа золотиста пінка.</p>
+<div class="buy" style="margin-top: auto; padding-top: 16px">
+<sc-if value="{{ o.i0.none }}"><button class="b add" type="button" onClick="{{ o.i0.plus }}" aria-label="Додати в замовлення: Еспресо" style="width: 100%; min-height: 48px; padding: 10px 14px 12px; background: transparent; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap">Додати в замовлення</button></sc-if>
+<sc-if value="{{ o.i0.some }}"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ o.i0.minus }}" aria-label="Менше: Еспресо" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ o.i0.n }}</span><button type="button" onClick="{{ o.i0.plus }}" aria-label="Більше: Еспресо" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+<article data-on="{{ o.i1.on }}" onClick="{{ o.i1.pick }}" class="dish cup" style="grid-column: span 2">
+<div class="pic" style="border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1"><img src="americano.jpg" alt="Американо у високій чорній чашці" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="row" style="margin-top: 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; line-height: 1.25; font-weight: 800">Американо</h3><span style="font-weight: 700; font-size: 18px; color: #E9B872; white-space: nowrap">65 ₴</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: #D8C8B6">Еспресо з гарячою водою. Мʼякий смак, довга чашка.</p>
+<div class="buy" style="margin-top: auto; padding-top: 16px">
+<sc-if value="{{ o.i1.none }}"><button class="b add" type="button" onClick="{{ o.i1.plus }}" aria-label="Додати в замовлення: Американо" style="width: 100%; min-height: 48px; padding: 10px 14px 12px; background: transparent; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap">Додати в замовлення</button></sc-if>
+<sc-if value="{{ o.i1.some }}"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ o.i1.minus }}" aria-label="Менше: Американо" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ o.i1.n }}</span><button type="button" onClick="{{ o.i1.plus }}" aria-label="Більше: Американо" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+<article data-on="{{ o.i2.on }}" onClick="{{ o.i2.pick }}" class="dish cup" style="grid-column: span 2">
+<div class="pic" style="border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1"><img src="latte.jpg" alt="Лате з малюнком на пінці у високій чорній чашці" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="row" style="margin-top: 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; line-height: 1.25; font-weight: 800">Лате</h3><span style="font-weight: 700; font-size: 18px; color: #E9B872; white-space: nowrap">85 ₴</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: #D8C8B6">Багато молока й малюнок, який шкода розмішувати.</p>
+<div class="buy" style="margin-top: auto; padding-top: 16px">
+<sc-if value="{{ o.i2.none }}"><button class="b add" type="button" onClick="{{ o.i2.plus }}" aria-label="Додати в замовлення: Лате" style="width: 100%; min-height: 48px; padding: 10px 14px 12px; background: transparent; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap">Додати в замовлення</button></sc-if>
+<sc-if value="{{ o.i2.some }}"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ o.i2.minus }}" aria-label="Менше: Лате" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ o.i2.n }}</span><button type="button" onClick="{{ o.i2.plus }}" aria-label="Більше: Лате" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+<article data-on="{{ o.i3.on }}" onClick="{{ o.i3.pick }}" class="dish cup" style="grid-column: span 2">
+<div class="pic" style="border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1"><img src="cappuccino.jpg" alt="Капучино з високою пінкою та какао" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="row" style="margin-top: 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; line-height: 1.25; font-weight: 800">Капучино</h3><span style="font-weight: 700; font-size: 18px; color: #E9B872; white-space: nowrap">80 ₴</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: #D8C8B6">Повітряна пінка, зверху какао.</p>
+<div class="buy" style="margin-top: auto; padding-top: 16px">
+<sc-if value="{{ o.i3.none }}"><button class="b add" type="button" onClick="{{ o.i3.plus }}" aria-label="Додати в замовлення: Капучино" style="width: 100%; min-height: 48px; padding: 10px 14px 12px; background: transparent; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap">Додати в замовлення</button></sc-if>
+<sc-if value="{{ o.i3.some }}"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ o.i3.minus }}" aria-label="Менше: Капучино" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ o.i3.n }}</span><button type="button" onClick="{{ o.i3.plus }}" aria-label="Більше: Капучино" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+<article data-on="{{ o.i4.on }}" onClick="{{ o.i4.pick }}" class="dish cup" style="grid-column: span 2">
+<div class="pic" style="border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1"><img src="raf.jpg" alt="Раф у склянці з кремовою пінкою" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="row" style="margin-top: 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; line-height: 1.25; font-weight: 800">Раф</h3><span style="font-weight: 700; font-size: 18px; color: #E9B872; white-space: nowrap">95 ₴</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: #D8C8B6">Ніжний, вершковий, з оксамитовою пінкою.</p>
+<div class="buy" style="margin-top: auto; padding-top: 16px">
+<sc-if value="{{ o.i4.none }}"><button class="b add" type="button" onClick="{{ o.i4.plus }}" aria-label="Додати в замовлення: Раф" style="width: 100%; min-height: 48px; padding: 10px 14px 12px; background: transparent; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap">Додати в замовлення</button></sc-if>
+<sc-if value="{{ o.i4.some }}"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ o.i4.minus }}" aria-label="Менше: Раф" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ o.i4.n }}</span><button type="button" onClick="{{ o.i4.plus }}" aria-label="Більше: Раф" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+<article data-on="{{ o.i5.on }}" onClick="{{ o.i5.pick }}" class="dish cup" style="grid-column: span 2">
+<div class="pic" style="border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1"><img src="flat-white.jpg" alt="Флет-вайт із контрастним малюнком на пінці" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="row" style="margin-top: 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; line-height: 1.25; font-weight: 800">Флет-вайт</h3><span style="font-weight: 700; font-size: 18px; color: #E9B872; white-space: nowrap">90 ₴</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: #D8C8B6">Подвійний еспресо й контрастний малюнок на молоці.</p>
+<div class="buy" style="margin-top: auto; padding-top: 16px">
+<sc-if value="{{ o.i5.none }}"><button class="b add" type="button" onClick="{{ o.i5.plus }}" aria-label="Додати в замовлення: Флет-вайт" style="width: 100%; min-height: 48px; padding: 10px 14px 12px; background: transparent; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap">Додати в замовлення</button></sc-if>
+<sc-if value="{{ o.i5.some }}"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ o.i5.minus }}" aria-label="Менше: Флет-вайт" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ o.i5.n }}</span><button type="button" onClick="{{ o.i5.plus }}" aria-label="Більше: Флет-вайт" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+</div>
+</div>
+<div style="display: {{ sweets }}">
+<h3 style="margin: 64px 0 0; font-size: 26px; line-height: 1.2; font-weight: 800">Десерти</h3>
+<div class="sweets" style="margin-top: 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px">
+<article data-on="{{ o.i6.on }}" onClick="{{ o.i6.pick }}" class="dish sweet">
+<div style="border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1"><img src="pistachio-sphere.jpg" alt="Шоколадна сфера з фісташковим мусом і ягідним соусом" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="row" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800">Фісташкова сфера</h3><span style="font-weight: 700; font-size: 17px; color: #E9B872; white-space: nowrap">165 ₴</span></div>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #D8C8B6">Куля з темного шоколаду тріскається й відкриває фісташковий мус, бісквіт і ягідний соус. Зверху подрібнені фісташки та золоті цукрові осколки.</p>
+<div class="buy" style="margin-top: auto; padding-top: 16px">
+<sc-if value="{{ o.i6.none }}"><button class="b add" type="button" onClick="{{ o.i6.plus }}" aria-label="Додати в замовлення: Фісташкова сфера" style="width: 100%; min-height: 48px; padding: 10px 14px 12px; background: transparent; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap">Додати в замовлення</button></sc-if>
+<sc-if value="{{ o.i6.some }}"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ o.i6.minus }}" aria-label="Менше: Фісташкова сфера" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ o.i6.n }}</span><button type="button" onClick="{{ o.i6.plus }}" aria-label="Більше: Фісташкова сфера" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+<article data-on="{{ o.i7.on }}" onClick="{{ o.i7.pick }}" class="dish sweet">
+<div style="border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1"><img src="fondant.jpg" alt="Шоколадний фондан із рідкою серединкою та морозивом" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="row" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800">Шоколадний фондан</h3><span style="font-weight: 700; font-size: 17px; color: #E9B872; white-space: nowrap">145 ₴</span></div>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #D8C8B6">Гарячий усередині, поруч ванільне морозиво.</p>
+<div class="buy" style="margin-top: auto; padding-top: 16px">
+<sc-if value="{{ o.i7.none }}"><button class="b add" type="button" onClick="{{ o.i7.plus }}" aria-label="Додати в замовлення: Шоколадний фондан" style="width: 100%; min-height: 48px; padding: 10px 14px 12px; background: transparent; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap">Додати в замовлення</button></sc-if>
+<sc-if value="{{ o.i7.some }}"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ o.i7.minus }}" aria-label="Менше: Шоколадний фондан" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ o.i7.n }}</span><button type="button" onClick="{{ o.i7.plus }}" aria-label="Більше: Шоколадний фондан" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+<article data-on="{{ o.i8.on }}" onClick="{{ o.i8.pick }}" class="dish sweet">
+<div style="border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1"><img src="tiramisu.jpg" alt="Тирамісу з какао та шоколадом" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="row" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800">Тирамісу</h3><span style="font-weight: 700; font-size: 17px; color: #E9B872; white-space: nowrap">140 ₴</span></div>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #D8C8B6">Маскарпоне, какао й печиво, просочене кавою.</p>
+<div class="buy" style="margin-top: auto; padding-top: 16px">
+<sc-if value="{{ o.i8.none }}"><button class="b add" type="button" onClick="{{ o.i8.plus }}" aria-label="Додати в замовлення: Тирамісу" style="width: 100%; min-height: 48px; padding: 10px 14px 12px; background: transparent; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap">Додати в замовлення</button></sc-if>
+<sc-if value="{{ o.i8.some }}"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ o.i8.minus }}" aria-label="Менше: Тирамісу" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ o.i8.n }}</span><button type="button" onClick="{{ o.i8.plus }}" aria-label="Більше: Тирамісу" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+<article data-on="{{ o.i9.on }}" onClick="{{ o.i9.pick }}" class="dish sweet">
+<div style="border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1"><img src="napoleon.jpg" alt="Наполеон із заварним кремом і цукровою пудрою" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="row" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800">Наполеон</h3><span style="font-weight: 700; font-size: 17px; color: #E9B872; white-space: nowrap">130 ₴</span></div>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #D8C8B6">Тонкі хрусткі коржі й заварний крем.</p>
+<div class="buy" style="margin-top: auto; padding-top: 16px">
+<sc-if value="{{ o.i9.none }}"><button class="b add" type="button" onClick="{{ o.i9.plus }}" aria-label="Додати в замовлення: Наполеон" style="width: 100%; min-height: 48px; padding: 10px 14px 12px; background: transparent; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap">Додати в замовлення</button></sc-if>
+<sc-if value="{{ o.i9.some }}"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ o.i9.minus }}" aria-label="Менше: Наполеон" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ o.i9.n }}</span><button type="button" onClick="{{ o.i9.plus }}" aria-label="Більше: Наполеон" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+<article data-on="{{ o.i10.on }}" onClick="{{ o.i10.pick }}" class="dish sweet">
+<div style="border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1"><img src="caramel-cheesecake.jpg" alt="Карамельний чизкейк із грушею на чорному фоні" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="row" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800">Карамельний чизкейк</h3><span style="font-weight: 700; font-size: 17px; color: #E9B872; white-space: nowrap">135 ₴</span></div>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #D8C8B6">Ніжний сир, солона карамель, груша й кориця.</p>
+<div class="buy" style="margin-top: auto; padding-top: 16px">
+<sc-if value="{{ o.i10.none }}"><button class="b add" type="button" onClick="{{ o.i10.plus }}" aria-label="Додати в замовлення: Карамельний чизкейк" style="width: 100%; min-height: 48px; padding: 10px 14px 12px; background: transparent; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap">Додати в замовлення</button></sc-if>
+<sc-if value="{{ o.i10.some }}"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ o.i10.minus }}" aria-label="Менше: Карамельний чизкейк" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ o.i10.n }}</span><button type="button" onClick="{{ o.i10.plus }}" aria-label="Більше: Карамельний чизкейк" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+<article data-on="{{ o.i11.on }}" onClick="{{ o.i11.pick }}" class="dish sweet">
+<div style="border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1"><img src="orange-cheesecake.jpg" alt="Апельсиновий чизкейк із соусом і мʼятою" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="row" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800">Апельсиновий чизкейк</h3><span style="font-weight: 700; font-size: 17px; color: #E9B872; white-space: nowrap">145 ₴</span></div>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #D8C8B6">Ніжний сир і яскравий апельсиновий соус.</p>
+<div class="buy" style="margin-top: auto; padding-top: 16px">
+<sc-if value="{{ o.i11.none }}"><button class="b add" type="button" onClick="{{ o.i11.plus }}" aria-label="Додати в замовлення: Апельсиновий чизкейк" style="width: 100%; min-height: 48px; padding: 10px 14px 12px; background: transparent; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap">Додати в замовлення</button></sc-if>
+<sc-if value="{{ o.i11.some }}"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ o.i11.minus }}" aria-label="Менше: Апельсиновий чизкейк" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ o.i11.n }}</span><button type="button" onClick="{{ o.i11.plus }}" aria-label="Більше: Апельсиновий чизкейк" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+<article data-on="{{ o.i12.on }}" onClick="{{ o.i12.pick }}" class="dish sweet">
+<div style="border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1"><img src="caramel-tart.jpg" alt="Карамельний тарт із горіхами й шматочками шоколаду" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="row" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800">Карамельний тарт</h3><span style="font-weight: 700; font-size: 17px; color: #E9B872; white-space: nowrap">140 ₴</span></div>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #D8C8B6">Тягуча карамель, горіхи й темний шоколад у пісочному тісті.</p>
+<div class="buy" style="margin-top: auto; padding-top: 16px">
+<sc-if value="{{ o.i12.none }}"><button class="b add" type="button" onClick="{{ o.i12.plus }}" aria-label="Додати в замовлення: Карамельний тарт" style="width: 100%; min-height: 48px; padding: 10px 14px 12px; background: transparent; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap">Додати в замовлення</button></sc-if>
+<sc-if value="{{ o.i12.some }}"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ o.i12.minus }}" aria-label="Менше: Карамельний тарт" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ o.i12.n }}</span><button type="button" onClick="{{ o.i12.plus }}" aria-label="Більше: Карамельний тарт" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+<article data-on="{{ o.i13.on }}" onClick="{{ o.i13.pick }}" class="dish sweet">
+<div style="border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1"><img src="chocolate-ice-cream.jpg" alt="Кулька шоколадного морозива під гарячим шоколадом" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="row" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800">Шоколадне морозиво</h3><span style="font-weight: 700; font-size: 17px; color: #E9B872; white-space: nowrap">110 ₴</span></div>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #D8C8B6">Під гарячим шоколадом. Їжте швидко.</p>
+<div class="buy" style="margin-top: auto; padding-top: 16px">
+<sc-if value="{{ o.i13.none }}"><button class="b add" type="button" onClick="{{ o.i13.plus }}" aria-label="Додати в замовлення: Шоколадне морозиво" style="width: 100%; min-height: 48px; padding: 10px 14px 12px; background: transparent; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap">Додати в замовлення</button></sc-if>
+<sc-if value="{{ o.i13.some }}"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ o.i13.minus }}" aria-label="Менше: Шоколадне морозиво" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ o.i13.n }}</span><button type="button" onClick="{{ o.i13.plus }}" aria-label="Більше: Шоколадне морозиво" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+
+<section id="beans" class="beans" style="background: #F6EFE5; color: #2B1D16; padding: 104px 32px 0; overflow-x: clip">
+<div style="max-width: 1176px; margin: 0 auto">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -.025em; text-transform: uppercase">Кава в зернах</h2>
+<p style="margin: 18px 0 0; font-size: 18px; line-height: 1.6">Наша кава у вас удома. Оберіть смак, вагу, помел.</p>
+<div class="packs" style="margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<article class="pack" data-on="{{ g.p0.on }}" style="background: #201A16; color: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
+<img src="pack-brazil.jpg" alt="Пачка кави ROASTÉ, Бразилія" style="display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover">
+<div style="flex: 1; padding: 22px 22px 24px; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 800">Бразилія</h3><span style="font-weight: 700; font-size: 20px; color: #E9B872; white-space: nowrap">{{ g.p0.price }} ₴</span></div>
+<p style="margin: 4px 0 16px; font-size: 16px; color: #D8C8B6">Шоколад і горіх. Щільна, без кислинки.</p>
+<dl style="margin: auto 0 14px; font-size: 16px"><div style="padding: 9px 0; border-top: 1.5px solid #51443A; display: flex; justify-content: space-between; align-items: center; gap: 12px"><dt style="color: #BFA98F">Міцність</dt><dd style="margin: 0; font-weight: 700; text-align: right"><span role="img" aria-label="4 з 5" style="display: flex; gap: 5px"><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="#E9B872" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#201A16" stroke-width="4"></path></g></svg><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="#E9B872" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#201A16" stroke-width="4"></path></g></svg><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="#E9B872" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#201A16" stroke-width="4"></path></g></svg><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="#E9B872" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#201A16" stroke-width="4"></path></g></svg><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="none" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#E9B872" stroke-width="4"></path></g></svg></span></dd></div><div style="padding: 9px 0; border-top: 1.5px solid #51443A; display: flex; justify-content: space-between; align-items: center; gap: 12px"><dt style="color: #BFA98F">Сорт</dt><dd style="margin: 0; font-weight: 700; text-align: right">100% арабіка</dd></div><div style="padding: 9px 0; border-top: 1.5px solid #51443A; display: flex; justify-content: space-between; align-items: center; gap: 12px"><dt style="color: #BFA98F">Регіон</dt><dd style="margin: 0; font-weight: 700; text-align: right">Серрадо</dd></div><div style="padding: 9px 0; border-top: 1.5px solid #51443A; display: flex; justify-content: space-between; align-items: center; gap: 12px"><dt style="color: #BFA98F">Обсмаження</dt><dd style="margin: 0; font-weight: 700; text-align: right">Темне</dd></div></dl>
+<div role="group" aria-label="Вага" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button type="button" onClick="{{ g.p0.w0 }}" aria-pressed="{{ g.p0.on0 }}" style="min-height: 46px; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; background: {{ g.p0.bg0 }}; color: {{ g.p0.ink0 }}">250 г</button><button type="button" onClick="{{ g.p0.w1 }}" aria-pressed="{{ g.p0.on1 }}" style="min-height: 46px; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; background: {{ g.p0.bg1 }}; color: {{ g.p0.ink1 }}">1 кг</button></div>
+<select class="grind" aria-label="Помел, Бразилія" value="{{ g.p0.grind }}" onChange="{{ g.p0.setGrind }}" style="width: 100%; height: 48px; margin: 8px 0; padding: 0 44px 0 20px; border: 1.5px solid #EBD9BC; border-radius: 999px; background-color: transparent; color: #EBD9BC; font: inherit; font-weight: 600; cursor: pointer"><option value="0">Помел: у зернах</option><option value="1">Помел: для еспресо</option><option value="2">Помел: для турки</option><option value="3">Помел: для фільтра</option></select>
+<sc-if value="{{ g.p0.none }}"><button class="b" type="button" onClick="{{ g.p0.plus }}" aria-label="Додати в замовлення: Бразилія" style="width: 100%; min-height: 50px; padding: 10px 14px 12px; background: #FFFFFF; color: #2B1D16; border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Додати в замовлення</button></sc-if>
+<sc-if value="{{ g.p0.some }}"><div style="min-height: 50px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ g.p0.minus }}" aria-label="Менше: Бразилія" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ g.p0.n }}</span><button type="button" onClick="{{ g.p0.plus }}" aria-label="Більше: Бразилія" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+<article class="pack" data-on="{{ g.p1.on }}" style="background: #201A16; color: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
+<img src="pack-colombia.jpg" alt="Пачка кави ROASTÉ, Колумбія" style="display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover">
+<div style="flex: 1; padding: 22px 22px 24px; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 800">Колумбія</h3><span style="font-weight: 700; font-size: 20px; color: #E9B872; white-space: nowrap">{{ g.p1.price }} ₴</span></div>
+<p style="margin: 4px 0 16px; font-size: 16px; color: #D8C8B6">Карамель і червоне яблуко. Збалансована.</p>
+<dl style="margin: auto 0 14px; font-size: 16px"><div style="padding: 9px 0; border-top: 1.5px solid #51443A; display: flex; justify-content: space-between; align-items: center; gap: 12px"><dt style="color: #BFA98F">Міцність</dt><dd style="margin: 0; font-weight: 700; text-align: right"><span role="img" aria-label="3 з 5" style="display: flex; gap: 5px"><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="#E9B872" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#201A16" stroke-width="4"></path></g></svg><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="#E9B872" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#201A16" stroke-width="4"></path></g></svg><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="#E9B872" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#201A16" stroke-width="4"></path></g></svg><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="none" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#E9B872" stroke-width="4"></path></g></svg><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="none" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#E9B872" stroke-width="4"></path></g></svg></span></dd></div><div style="padding: 9px 0; border-top: 1.5px solid #51443A; display: flex; justify-content: space-between; align-items: center; gap: 12px"><dt style="color: #BFA98F">Сорт</dt><dd style="margin: 0; font-weight: 700; text-align: right">100% арабіка</dd></div><div style="padding: 9px 0; border-top: 1.5px solid #51443A; display: flex; justify-content: space-between; align-items: center; gap: 12px"><dt style="color: #BFA98F">Регіон</dt><dd style="margin: 0; font-weight: 700; text-align: right">Уїла</dd></div><div style="padding: 9px 0; border-top: 1.5px solid #51443A; display: flex; justify-content: space-between; align-items: center; gap: 12px"><dt style="color: #BFA98F">Обсмаження</dt><dd style="margin: 0; font-weight: 700; text-align: right">Середнє</dd></div></dl>
+<div role="group" aria-label="Вага" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button type="button" onClick="{{ g.p1.w0 }}" aria-pressed="{{ g.p1.on0 }}" style="min-height: 46px; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; background: {{ g.p1.bg0 }}; color: {{ g.p1.ink0 }}">250 г</button><button type="button" onClick="{{ g.p1.w1 }}" aria-pressed="{{ g.p1.on1 }}" style="min-height: 46px; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; background: {{ g.p1.bg1 }}; color: {{ g.p1.ink1 }}">1 кг</button></div>
+<select class="grind" aria-label="Помел, Колумбія" value="{{ g.p1.grind }}" onChange="{{ g.p1.setGrind }}" style="width: 100%; height: 48px; margin: 8px 0; padding: 0 44px 0 20px; border: 1.5px solid #EBD9BC; border-radius: 999px; background-color: transparent; color: #EBD9BC; font: inherit; font-weight: 600; cursor: pointer"><option value="0">Помел: у зернах</option><option value="1">Помел: для еспресо</option><option value="2">Помел: для турки</option><option value="3">Помел: для фільтра</option></select>
+<sc-if value="{{ g.p1.none }}"><button class="b" type="button" onClick="{{ g.p1.plus }}" aria-label="Додати в замовлення: Колумбія" style="width: 100%; min-height: 50px; padding: 10px 14px 12px; background: #FFFFFF; color: #2B1D16; border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Додати в замовлення</button></sc-if>
+<sc-if value="{{ g.p1.some }}"><div style="min-height: 50px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ g.p1.minus }}" aria-label="Менше: Колумбія" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ g.p1.n }}</span><button type="button" onClick="{{ g.p1.plus }}" aria-label="Більше: Колумбія" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+<article class="pack" data-on="{{ g.p2.on }}" style="background: #201A16; color: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
+<img src="pack-ethiopia.jpg" alt="Пачка кави ROASTÉ, Ефіопія" style="display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover">
+<div style="flex: 1; padding: 22px 22px 24px; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 800">Ефіопія</h3><span style="font-weight: 700; font-size: 20px; color: #E9B872; white-space: nowrap">{{ g.p2.price }} ₴</span></div>
+<p style="margin: 4px 0 16px; font-size: 16px; color: #D8C8B6">Ягоди й квіти. Легка, з яскравою кислинкою.</p>
+<dl style="margin: auto 0 14px; font-size: 16px"><div style="padding: 9px 0; border-top: 1.5px solid #51443A; display: flex; justify-content: space-between; align-items: center; gap: 12px"><dt style="color: #BFA98F">Міцність</dt><dd style="margin: 0; font-weight: 700; text-align: right"><span role="img" aria-label="2 з 5" style="display: flex; gap: 5px"><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="#E9B872" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#201A16" stroke-width="4"></path></g></svg><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="#E9B872" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#201A16" stroke-width="4"></path></g></svg><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="none" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#E9B872" stroke-width="4"></path></g></svg><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="none" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#E9B872" stroke-width="4"></path></g></svg><svg width="21" height="17" viewBox="-28 -21 56 42" aria-hidden="true"><g transform="rotate(-30)"><ellipse rx="24" ry="17" fill="none" stroke="#E9B872" stroke-width="4"></ellipse><path d="M-24 0c14-10 32 10 48 0" fill="none" stroke="#E9B872" stroke-width="4"></path></g></svg></span></dd></div><div style="padding: 9px 0; border-top: 1.5px solid #51443A; display: flex; justify-content: space-between; align-items: center; gap: 12px"><dt style="color: #BFA98F">Сорт</dt><dd style="margin: 0; font-weight: 700; text-align: right">100% арабіка</dd></div><div style="padding: 9px 0; border-top: 1.5px solid #51443A; display: flex; justify-content: space-between; align-items: center; gap: 12px"><dt style="color: #BFA98F">Регіон</dt><dd style="margin: 0; font-weight: 700; text-align: right">Їргачеф</dd></div><div style="padding: 9px 0; border-top: 1.5px solid #51443A; display: flex; justify-content: space-between; align-items: center; gap: 12px"><dt style="color: #BFA98F">Обсмаження</dt><dd style="margin: 0; font-weight: 700; text-align: right">Світле</dd></div></dl>
+<div role="group" aria-label="Вага" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button type="button" onClick="{{ g.p2.w0 }}" aria-pressed="{{ g.p2.on0 }}" style="min-height: 46px; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; background: {{ g.p2.bg0 }}; color: {{ g.p2.ink0 }}">250 г</button><button type="button" onClick="{{ g.p2.w1 }}" aria-pressed="{{ g.p2.on1 }}" style="min-height: 46px; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; background: {{ g.p2.bg1 }}; color: {{ g.p2.ink1 }}">1 кг</button></div>
+<select class="grind" aria-label="Помел, Ефіопія" value="{{ g.p2.grind }}" onChange="{{ g.p2.setGrind }}" style="width: 100%; height: 48px; margin: 8px 0; padding: 0 44px 0 20px; border: 1.5px solid #EBD9BC; border-radius: 999px; background-color: transparent; color: #EBD9BC; font: inherit; font-weight: 600; cursor: pointer"><option value="0">Помел: у зернах</option><option value="1">Помел: для еспресо</option><option value="2">Помел: для турки</option><option value="3">Помел: для фільтра</option></select>
+<sc-if value="{{ g.p2.none }}"><button class="b" type="button" onClick="{{ g.p2.plus }}" aria-label="Додати в замовлення: Ефіопія" style="width: 100%; min-height: 50px; padding: 10px 14px 12px; background: #FFFFFF; color: #2B1D16; border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Додати в замовлення</button></sc-if>
+<sc-if value="{{ g.p2.some }}"><div style="min-height: 50px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; color: #2B1D16; border-radius: 999px; font-weight: 700"><button type="button" onClick="{{ g.p2.minus }}" aria-label="Менше: Ефіопія" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">−</button><span aria-live="polite">{{ g.p2.n }}</span><button type="button" onClick="{{ g.p2.plus }}" aria-label="Більше: Ефіопія" style="width: 48px; height: 48px; border: 0; background: none; font: inherit; font-size: 22px; color: inherit; cursor: pointer">+</button></div></sc-if>
+</div>
+</article>
+</div>
+<div id="delivery" class="ship" style="margin-top: 24px; background: #EBD9BC; border-radius: 28px; padding: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 48px; scroll-margin-top: 20px">
+<div><h2 style="margin: 0; font-size: clamp(26px, 2.7vw, 35px); line-height: 1.12; font-weight: 800; letter-spacing: -.025em; text-transform: uppercase">Доставка по Україні</h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6">Надсилаємо каву в зернах. Напої та десерти чекають на вас у кавʼярні.</p></div>
+<dl style="margin: 0; font-size: 17px"><div style="padding: 14px 0; display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><dt style="color: #5E4739">Нова пошта</dt><dd style="margin: 0; font-weight: 700; text-align: right">Відділення або курʼєр</dd></div><div style="padding: 14px 0; border-top: 1.5px solid #B79F7E; display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><dt style="color: #5E4739">Відправка</dt><dd style="margin: 0; font-weight: 700; text-align: right">Протягом 1–2 днів</dd></div><div style="padding: 14px 0; border-top: 1.5px solid #B79F7E; display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><dt style="color: #5E4739">Безкоштовно</dt><dd style="margin: 0; font-weight: 700; text-align: right">Від 1000 ₴</dd></div><div style="padding: 14px 0; border-top: 1.5px solid #B79F7E; display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><dt style="color: #5E4739">Самовивіз</dt><dd style="margin: 0; font-weight: 700; text-align: right">Щодня 7:00–20:00</dd></div></dl>
+</div>
+</div>
+</section>
+<section id="contacts" class="find" style="background: #F6EFE5; color: #2B1D16; padding: 104px 32px 104px">
+<div class="cols" style="max-width: 1176px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch">
+<div class="card" style="background: #201A16; color: #F3E9DC; border-radius: 28px; padding: 36px 36px 38px">
+<p style="margin: 0 0 18px; font-size: 16px; color: #BFA98F">ROASTÉ · ОДЕСА</p>
+<h2 style="margin: 0 0 32px; font-size: clamp(28px, 2.9vw, 37px); line-height: 1.15; font-weight: 800; letter-spacing: -.025em; text-transform: uppercase">Ваше місце для кави</h2>
+<dl style="margin: 0 0 14px; font-size: 18px">
+<div style="padding: 20px 0; border-top: 1.5px solid #51443A; display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><dt style="color: #BFA98F; text-transform: uppercase">Адреса</dt><dd style="margin: 0; text-align: right">Одеса, центр</dd></div>
+<div style="padding: 20px 0; border-top: 1.5px solid #51443A; display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><dt style="color: #BFA98F; text-transform: uppercase">Години</dt><dd style="margin: 0; text-align: right">Щодня 7:00–20:00</dd></div>
+<div style="padding: 20px 0; border-top: 1.5px solid #51443A; display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><dt style="color: #BFA98F; text-transform: uppercase">Доставка</dt><dd style="margin: 0; text-align: right">Нова пошта, кава в зернах</dd></div>
+<div style="padding: 20px 0; border-top: 1.5px solid #51443A; display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><dt style="color: #BFA98F; text-transform: uppercase">Телефон</dt><dd style="margin: 0; text-align: right">+38 (000) 000-00-00</dd></div>
+<div style="padding: 20px 0; border-top: 1.5px solid #51443A; display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><dt style="color: #BFA98F; text-transform: uppercase">Соцмережі</dt><dd style="margin: 0; text-align: right"><a class="soc" href="https://www.instagram.com/" style="text-decoration: none">Instagram</a> · <a class="soc" href="https://www.facebook.com/" style="text-decoration: none">Facebook</a></dd></div>
+</dl>
+<a class="b ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9E%D0%B4%D0%B5%D1%81%D0%B0" style="display: block; text-align: center; border: 1.5px solid #EBD9BC; padding: 14px 30px 16px; border-radius: 999px; font-weight: 700; text-decoration: none">Прокласти маршрут</a>
+</div>
+<img class="front" src="facade.jpg" alt="Фасад кавʼярні ввечері: вивіска ROASTÉ світиться, у вікнах тепле світло" style="display: block; width: 100%; height: 100%; min-height: 560px; object-fit: cover; border-radius: 28px">
+</div>
+</section>
+
+<footer style="background: #1C100A; color: #D8C8B6; padding: 26px 32px 30px; font-size: 15px">
+<div style="max-width: 1176px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px"><span style="font-weight: 800; color: #FFF9F0">ROASTÉ</span><span>Концепт сайту кавʼярні</span></div>
+</footer>
+<sc-if value="{{ tableOpen }}">
+<div style="position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 16px">
+<button type="button" onClick="{{ closeTable }}" aria-label="Закрити вікно" tabindex="-1" style="position: absolute; inset: 0; border: 0; background: rgba(20,10,6,.72); cursor: pointer"></button>
+<div role="dialog" aria-modal="true" aria-label="Ваш столик" style="position: relative; width: min(420px, 100%); background: #201A16; color: #FFFFFF; border-radius: 28px; padding: 26px 24px 26px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px"><h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 800">Ваш столик</h2><button class="b" type="button" onClick="{{ closeTable }}" aria-label="Закрити" style="width: 46px; height: 46px; border: 1.5px solid #EBD9BC; border-radius: 999px; background: transparent; font: inherit; font-size: 20px; color: #FFFFFF; cursor: pointer">✕</button></div>
+<p style="margin: 10px 0 20px; color: #D8C8B6">Впишіть номер столика й оберіть усе, що хочете замовити. Ми принесемо.</p>
+<form onSubmit="{{ saveTable }}" novalidate style="display: flex; flex-direction: column; gap: 14px">
+<label for="wtable" style="font-weight: 700">Номер столика<input class="in" id="wtable" ref="{{ tableInput }}" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Наприклад, 26" value="{{ draft }}" onChange="{{ setDraft }}" style="display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 18px; border: 1.5px solid #BFA98F; border-radius: 999px; background: #33291F; font: inherit; font-weight: 500; color: inherit"></label>
+<p role="alert" style="margin: 0; font-weight: 600; color: #FFB4A3">{{ tableError }}</p>
+<button class="b cta big" type="submit" style="min-height: 54px; padding: 13px 24px 15px; border: 0; border-radius: 999px; background: #A32A1C; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Оформити замовлення</button>
+</form>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ bar }}">
+<button class="b cta" type="button" onClick="{{ openOrder }}" style="position: fixed; z-index: 20; left: 50%; bottom: 20px; translate: -50% 0; min-height: 56px; padding: 14px 28px 16px; border: 1.5px solid #FFF9F0; border-radius: 999px; background: #A32A1C; font: inherit; font-size: 17px; font-weight: 700; white-space: nowrap; cursor: pointer; box-shadow: 0 10px 28px rgba(28,16,10,.45)">Замовлення: {{ count }}, {{ total }} ₴</button>
+</sc-if>
+<sc-if value="{{ panel }}">
+<div style="position: fixed; inset: 0; z-index: 30; display: flex; justify-content: flex-end">
+<button type="button" onClick="{{ closeOrder }}" aria-label="Закрити замовлення" tabindex="-1" style="position: absolute; inset: 0; border: 0; background: rgba(20,10,6,.66); cursor: pointer"></button>
+<div role="dialog" aria-modal="true" aria-label="Ваше замовлення" style="position: relative; width: min(460px, 100%); height: 100%; overflow-y: auto; background: #201A16; color: #FFFFFF; padding: 24px 20px 28px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px"><h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 800">{{ orderTitle }}</h2><button class="b" type="button" onClick="{{ closeOrder }}" aria-label="Закрити" style="width: 46px; height: 46px; border: 1.5px solid #EBD9BC; border-radius: 999px; background: transparent; font: inherit; font-size: 20px; color: #FFFFFF; cursor: pointer">✕</button></div>
+<sc-if value="{{ editing }}">
+<div style="margin-top: 18px">
+<sc-for list="{{ lines }}" as="l"><div style="padding: 12px 0; border-top: 1.5px solid #51443A; display: flex; align-items: center; gap: 8px"><div style="flex: 1 1 0; min-width: 0"><div style="font-weight: 700">{{ l.name }}</div><div style="font-size: 15px; color: #D8C8B6">{{ l.sum }} ₴</div></div><button type="button" onClick="{{ l.minus }}" aria-label="Менше" style="width: 44px; height: 44px; border: 1.5px solid #EBD9BC; border-radius: 999px; background: none; font: inherit; font-size: 20px; color: inherit; cursor: pointer">−</button><span style="width: 26px; text-align: center; font-weight: 700">{{ l.n }}</span><button type="button" onClick="{{ l.plus }}" aria-label="Більше" style="width: 44px; height: 44px; border: 1.5px solid #EBD9BC; border-radius: 999px; background: none; font: inherit; font-size: 20px; color: inherit; cursor: pointer">+</button></div></sc-for>
+<sc-if value="{{ filled }}"><div style="padding: 16px 0; border-top: 1.5px solid #EBD9BC; display: flex; justify-content: space-between; font-weight: 800; font-size: 20px"><span>Разом</span><span>{{ total }} ₴</span></div></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<button class="b ghost" type="button" onClick="{{ more }}" style="border: 1.5px solid #EBD9BC; color: #2B1D16; min-height: 54px; padding: 13px 24px 15px; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer">{{ moreLabel }}</button>
+<sc-if value="{{ filled }}"><button class="b cta big" type="button" onClick="{{ toForm }}" style="border: 0; background: #A32A1C; min-height: 54px; padding: 13px 24px 15px; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Оформити замовлення</button></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ form }}">
+<div style="margin: 18px 0 22px; padding: 14px 0 16px; border-top: 1.5px solid #51443A; border-bottom: 1.5px solid #51443A">
+<sc-for list="{{ lines }}" as="l"><div style="padding: 4px 0; display: flex; justify-content: space-between; gap: 16px"><span>{{ l.name }}<span style="color: #BFA98F"> × {{ l.n }}</span></span><span style="white-space: nowrap">{{ l.sum }} ₴</span></div></sc-for>
+<div style="margin-top: 8px; display: flex; justify-content: space-between; gap: 16px; font-weight: 800; font-size: 20px"><span>Разом</span><span>{{ total }} ₴</span></div>
+</div>
+<form onSubmit="{{ send }}" novalidate style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ ways }}" as="w"><button type="button" onClick="{{ w.pick }}" aria-pressed="{{ w.on }}" style="min-height: 46px; padding: 8px 10px 10px; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; background: {{ w.bg }}; color: {{ w.ink }}">{{ w.label }}</button></sc-for></div>
+<sc-if value="{{ atTable }}"><label for="otable" style="font-weight: 700">Номер столика<input class="in" id="otable" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Наприклад, 26" value="{{ table }}" onChange="{{ setTable }}" style="display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 18px; border: 1.5px solid #BFA98F; border-radius: 999px; background: #33291F; font: inherit; font-weight: 500; color: inherit"></label></sc-if>
+<label for="oname" style="font-weight: 700">Імʼя<input class="in" id="oname" autocomplete="name" value="{{ name }}" onChange="{{ setName }}" style="display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 18px; border: 1.5px solid #BFA98F; border-radius: 999px; background: #33291F; font: inherit; font-weight: 500; color: inherit"></label>
+<sc-if value="{{ needPhone }}"><label for="ophone" style="font-weight: 700">Телефон<input class="in" id="ophone" type="tel" autocomplete="tel" value="{{ phone }}" onChange="{{ setPhone }}" style="display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 18px; border: 1.5px solid #BFA98F; border-radius: 999px; background: #33291F; font: inherit; font-weight: 500; color: inherit"></label></sc-if>
+<sc-if value="{{ byPost }}"><label for="oaddr" style="font-weight: 700">Місто й відділення<input class="in" id="oaddr" autocomplete="off" placeholder="Київ, відділення 12" value="{{ addr }}" onChange="{{ setAddr }}" style="display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 18px; border: 1.5px solid #BFA98F; border-radius: 999px; background: #33291F; font: inherit; font-weight: 500; color: inherit"></label><p style="margin: 0; color: #D8C8B6">{{ postNote }}</p></sc-if>
+<div role="group" aria-label="Оплата"><p style="margin: 0 0 6px; font-weight: 700">Оплата</p><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ pays }}" as="w"><button type="button" onClick="{{ w.pick }}" aria-pressed="{{ w.on }}" style="min-height: 46px; padding: 8px 10px 10px; border: 1.5px solid #EBD9BC; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; background: {{ w.bg }}; color: {{ w.ink }}">{{ w.label }}</button></sc-for></div><p style="margin: 8px 0 0; font-size: 15px; color: #D8C8B6">{{ payNote }}</p></div>
+<p role="alert" style="margin: 0; font-weight: 600; color: #FFB4A3">{{ error }}</p>
+<button class="b cta big" type="submit" style="min-height: 54px; padding: 13px 24px 15px; border: 0; border-radius: 999px; background: #A32A1C; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer">{{ sendLabel }}</button>
+<button class="b ghost back" type="button" onClick="{{ toList }}" style="border: 1.5px solid #EBD9BC; min-height: 54px; padding: 13px 24px 15px; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Назад до замовлення</button>
+</form>
+</sc-if>
+<sc-if value="{{ sent }}">
+<p style="margin: 20px 0 0; font-size: 18px">{{ sentText }}</p>
+<p style="margin: 12px 0 24px; font-size: 15px; color: #D8C8B6">Це концепт сайту: замовлення нікуди не надіслано, гроші не списано.</p>
+<button class="b cta big" type="button" onClick="{{ reset }}" style="width: 100%; min-height: 54px; padding: 13px 28px 15px; border: 0; border-radius: 999px; background: #A32A1C; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer">{{ againLabel }}</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</template>
+<script src="preact.js"></script>
+<script src="template.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
